@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chats</title>
+  <link rel="stylesheet" href="/index.css">
+</head>
+<body>
+  <h1>Chat Messages</h1>
+
+  <% if (data && data.length > 0) { %>
+    <% for (let i = 0; i < data.length; i++) { %>
+      <div class="chat">
+        <div class="chat-header">
+          <div>
+            <span class="from"><%= data[i].from %></span> → 
+            <span class="to"><%= data[i].to %></span>
+          </div>
+
+          <div class="chat-actions">
+            <!-- Edit button -->
+            <form action="/chats/<%= data[i]._id %>/edit" method="GET">
+              <button class="edit-btn">Edit</button>
+            </form>
+
+            <!-- Delete button -->
+            <form action="/chats/<%= data[i]._id %>?_method=DELETE" method="POST">
+              <button class="delete-btn">Delete</button>
+            </form>
+          </div>
+        </div>
+        <div class="msg"><%= data[i].msg %></div>
+        <small><%= new Date(data[i].created_at).toLocaleString() %></small>
+      </div>
+    <% } %>
+  <% } else { %>
+    <p>No chats found.</p>
+  <% } %>
+
+  <form action="/chats/new" method="get">
+    <button type="submit" class="new-chat-btn">New Chat</button>
+  </form>
+</body>
+</html>

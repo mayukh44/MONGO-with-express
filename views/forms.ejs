@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Create New Chat</title>
+  <link rel="stylesheet" href="/form.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Create a New Chat</h1>
+
+    <form method="POST" action="/chats">
+      <div>
+        <label for="from">From:</label>
+        <input type="text" id="from" name="from" required>
+      </div>
+      <br>
+      <div>
+        <label for="to">To:</label>
+        <input type="text" id="to" name="to" required>
+      </div>
+      <br>
+      <div>
+        <label for="msg">Message:</label>
+        <textarea id="msg" name="msg" maxlength="50" required></textarea>
+      </div>
+      <br>
+      <button type="submit">Send Chat</button>
+    </form>
+  </div>
+</body>
+</html>

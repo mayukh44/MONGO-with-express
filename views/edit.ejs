@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Chat</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+
+  <form action="/chats/<%= chat._id %>?_method=PUT" method="POST">
+    <label for="from">From:</label><br>
+    <input type="text" id="from" name="from" value="<%= chat.from %>" required><br><br>
+
+    <label for="to">To:</label><br>
+    <input type="text" id="to" name="to" value="<%= chat.to %>" required><br><br>
+
+    <label for="msg">Message:</label><br>
+    <textarea id="msg" name="newMsg" rows="4" cols="40" required><%= chat.msg %></textarea><br><br>
+
+    <button type="submit">Update Chat</button>
+  </form>
+
+</body>
+</html>
